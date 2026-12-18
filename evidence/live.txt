@@ -1,0 +1,8 @@
+Live verification for iiicampusiii/silent-loss-guard
+
+HTTP 200 from https://github.com/iiicampusiii/silent-loss-guard
+default_branch: main
+private: false
+description: Report silent content loss in JSON pipelines: dropped keys, shortened lists, coerced types and mojibake get a path and a non-zero exit instead of hiding.
+topics: cli, data-quality, developer-tools, encoding, json, mojibake, python, standard-library, testing
+README.md read back through the API and starts with "# silent-loss-guard".
