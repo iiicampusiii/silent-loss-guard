@@ -1,0 +1,219 @@
+### RUN A - detector build that reports nothing (intentionally broken stub)
+..FFFF.F..FFF.FF.FFFFFF
+======================================================================
+FAIL: test_cli_exits_1_on_loss (tests.test_lossguard.CliTests.test_cli_exits_1_on_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 99, in test_cli_exits_1_on_loss
+    self.assertEqual(lossguard.main(["diff", before, after]), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_cli_exits_2_on_invalid_json (tests.test_lossguard.CliTests.test_cli_exits_2_on_invalid_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 109, in test_cli_exits_2_on_invalid_json
+    self.assertEqual(lossguard.main(["diff", before, after]), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_cli_missing_file_exits_2 (tests.test_lossguard.CliTests.test_cli_missing_file_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 112, in test_cli_missing_file_exits_2
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        lossguard.main(["diff", os.path.join(self.tmp, "nope.json"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        os.path.join(self.tmp, "nope2.json")]),
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        2,
+        ^^
+    )
+    ^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_mangled_key_is_reported (tests.test_lossguard.CliTests.test_mangled_key_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 165, in test_mangled_key_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "mojibake" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected mojibake on the key, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected mojibake on the key, got: []
+
+======================================================================
+FAIL: test_number_to_string_with_leading_zero_is_loss (tests.test_lossguard.CliTests.test_number_to_string_with_leading_zero_is_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 127, in test_number_to_string_with_leading_zero_is_loss
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "type_changed" and f.severity == "loss" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected a loss for leading-zero coercion, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected a loss for leading-zero coercion, got: []
+
+======================================================================
+FAIL: test_real_drop_is_still_loss_after_multiset_change (tests.test_lossguard.CliTests.test_real_drop_is_still_loss_after_multiset_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 158, in test_real_drop_is_still_loss_after_multiset_change
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "list_shortened" and f.severity == "loss" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected list_shortened loss, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected list_shortened loss, got: []
+
+======================================================================
+FAIL: test_scan_flags_mojibake_in_payload (tests.test_lossguard.CliTests.test_scan_flags_mojibake_in_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 120, in test_scan_flags_mojibake_in_payload
+    self.assertEqual(lossguard.main(["scan", payload]), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_scan_missing_file_exits_2 (tests.test_lossguard.CliTests.test_scan_missing_file_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 123, in test_scan_missing_file_exits_2
+    self.assertEqual(lossguard.main(["scan", os.path.join(self.tmp, "missing.json")]), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_dropped_key_is_reported (tests.test_lossguard.CompareTests.test_dropped_key_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 18, in test_dropped_key_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "key_removed" and f.path == "b" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected key_removed at 'b', got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected key_removed at 'b', got: []
+
+======================================================================
+FAIL: test_dropped_list_item_is_reported (tests.test_lossguard.CompareTests.test_dropped_list_item_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 25, in test_dropped_list_item_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "list_shortened" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected list_shortened, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected list_shortened, got: []
+
+======================================================================
+FAIL: test_mojibake_is_reported (tests.test_lossguard.CompareTests.test_mojibake_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 46, in test_mojibake_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "mojibake" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected mojibake, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected mojibake, got: []
+
+======================================================================
+FAIL: test_nested_path_is_reported (tests.test_lossguard.CompareTests.test_nested_path_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 70, in test_nested_path_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.path == "a.c" and f.kind == "key_removed" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected key_removed at 'a.c', got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected key_removed at 'a.c', got: []
+
+======================================================================
+FAIL: test_repair_returns_original (tests.test_lossguard.CompareTests.test_repair_returns_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 52, in test_repair_returns_original
+    self.assertEqual(lossguard.repair_mojibake("cafÃ©"), "café")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'café'
+
+======================================================================
+FAIL: test_replacement_character_is_reported (tests.test_lossguard.CompareTests.test_replacement_character_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 39, in test_replacement_character_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "replacement_char" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected replacement_char, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected replacement_char, got: []
+
+======================================================================
+FAIL: test_stripped_accent_is_reported_as_loss (tests.test_lossguard.CompareTests.test_stripped_accent_is_reported_as_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 77, in test_stripped_accent_is_reported_as_loss
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "value_changed" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected value_changed for accent stripping, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected value_changed for accent stripping, got: []
+
+======================================================================
+FAIL: test_type_change_is_reported (tests.test_lossguard.CompareTests.test_type_change_is_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_lossguard.py", line 32, in test_type_change_is_reported
+    self.assertTrue(
+    ~~~~~~~~~~~~~~~^
+        any(f.kind == "type_changed" for f in findings),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"expected type_changed, got: {findings}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : expected type_changed, got: []
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.011s
+
+FAILED (failures=16)
+RED_EXIT=1

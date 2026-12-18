@@ -1,0 +1,17 @@
+Evidence - test ledger for silent-loss-guard
+Exit codes are the test processes' own, captured unpiped. Full raw output:
+evidence/red-run.txt (Run A) and evidence/green-run.txt (Run B).
+
+Run A - detector build that reports nothing (intentionally broken stub)
+  Command: python3 -m unittest discover -s tests -t .
+  Result : Ran 23 tests ... FAILED (failures=16)
+  Exit   : RED_EXIT=1
+
+Run B - real detector (with the reviewer fixes)
+  Command: python3 -m unittest discover -s tests -t .
+  Result : Ran 23 tests in 0.012s ... OK
+  Exit   : GREEN_EXIT=0
+
+Summary: 23 tests. A no-op implementation fails 16 of them and exits 1. The real
+implementation passes all 23 and exits 0. The suite is not passable by a detector
+that reports nothing.

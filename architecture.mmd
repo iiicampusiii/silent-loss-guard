@@ -1,0 +1,13 @@
+flowchart LR
+    A[Input document] --> B[Transform<br/>upstream code]
+    B --> C[Output document]
+    D[Original document] --> E[lossguard.compare]
+    C --> E
+    E --> F{Findings?}
+    F -->|none| G[Exit 0 - continue]
+    F -->|loss or damage| H[Report with path<br/>Exit 1 - stop]
+    F -->|warning only| I[Exit 0 - warn]
+    J[Single document] --> K[lossguard.scan_damage]
+    K --> H
+    K --> G
+    E --> L[JSON output<br/>--json]

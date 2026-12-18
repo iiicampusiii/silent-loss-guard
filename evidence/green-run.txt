@@ -1,0 +1,15 @@
+
+### RUN B - real detector (with reviewer fixes)
+...lossguard: cannot read input: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.lossguard: cannot read input: [Errno 2] No such file or directory: '<tmp>/nope.json'
+........lossguard: cannot read input: [Errno 2] No such file or directory: '<tmp>/missing.json'
+...........
+----------------------------------------------------------------------
+Ran 23 tests in 0.012s
+
+OK
+no loss or damage detected
+no loss or damage detected
+LOSS    key_removed        b: key 'b' is present in the input and missing in the output
+DAMAGE  mojibake           $.text: string looks like a wrong-charset decode; likely original: 'café'
+GREEN_EXIT=0
